@@ -4,9 +4,9 @@ Windowsデスクトップを主対象にした財務諸表分析Webアプリ。�
 
 ## 現在の状態
 
-[公開アプリ](https://financial-lens-koh13.frankthyme64.chatgpt.site)はGoogle認証、EDINET API、Cloudflare D1/R2を接続済みです。Google認証は現在テストユーザー向けの設定です。未ログインでも架空サンプルを閲覧できます。実データの分析と保存履歴にはGoogleログインが必要です。
+[公開アプリ](https://financial-lens-koh13.frankthyme64.chatgpt.site)はGoogle認証、EDINET API、Cloudflare D1/R2を接続済みです。Google側の公開ステータスは「テスト中」です。ただし要求範囲がopenid/email/profileのみなので、Googleの公式仕様上はテストユーザー登録の制限対象外です。表示名・ロゴのブランド審査は未実施です。未ログインでも架空サンプルを閲覧できます。実データの分析と保存履歴にはGoogleログインが必要です。
 
-トヨタ（7203、EDINET書類S100Y8NY）の実取得と保存を確認済みです。実データの数値照合と公開環境での最終検証を進めています。検証済み・未検証の範囲は `docs/verification.md` を参照してください。
+トヨタ（7203、EDINET書類S100Y8NY）の実取得と保存を確認済みです。実データの数値照合、原本PDF表示、Excelダウンロード、異なるブラウザでの保存履歴復元まで検証済みです。検証済み・未検証の範囲は `docs/verification.md` を参照してください。
 
 SitesからCloudflare Workers、D1、R2へ公開しています。Sitesの閲覧範囲は公開に設定済みです。下記の手順は、自分のCloudflareアカウントへ直接公開する場合の設定です。
 
@@ -24,6 +24,7 @@ SitesからCloudflare Workers、D1、R2へ公開しています。Sitesの閲覧
 | EDINET API v2 | 金融庁の一次資料を取得するため。PDFはtype=2、分析用の同じ提出書類のXBRL由来CSVはtype=5。 |
 | fflate | Workersで構造化データのZIPを展開するため。展開後のサイズを制限。 |
 | Recharts | Reactで複合グラフを描画し、レスポンシブ表示とツールチップを扱うため。 |
+| PDF.js | ブラウザ標準のPDF機能に依存せず、原本をページ切替・拡大付きでアプリ内に描画するため。PDF画面を開いた時だけ読み込みます。 |
 | ExcelJS | 本物の.xlsxを作成し、財務三表・指標・出典を5シートで保存するため。必要時だけ動的ロード。 |
 | Lucide | 一貫した線画アイコンで操作を識別しやすくするため。 |
 | CSS backdrop-filter / system fonts | Liquid Glassの透過・ぼかしを軽量に実現し、Windows標準フォントで初回のフォント取得待ちをなくすため。 |
@@ -80,11 +81,14 @@ Workers Cronは毎日UTC 16:00（日本時間01:00）に直近2日の提出索�
 - 分母が0以下、欠損値、前年が負の場合の増減率は計算しません。
 - 同一要素・同一期間に異なる値が複数ある場合は自動選択しません。
 - 訂正有価証券報告書を検出した決算期は自動分析を停止します。訂正内容の自動マージは未実装です。
-- 原本PDF閲覧にはブラウザのPDF表示機能が必要です。別タブでも開けます。
+- 原本PDFはPDF.jsで表示します。別タブで原本を開くこともできます。
 - 企業独自の項目は発行体を限定した完全一致で対応します。現在、トヨタの売上収益項目を原データに基づき対応しています。
 - 過去5期の経営指標にない項目は直近2期だけ取得できる場合があります。欠損を推計で埋めません。
 
 ## 一次資料
+
+- [Google認証の対象と基本プロフィールのみの場合の例外](https://support.google.com/cloud/answer/15549945)
+- [PDF.js公式表示例](https://mozilla.github.io/pdf.js/examples/)
 
 - [EDINET公式API仕様書](https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/download/ESE140206.pdf)
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/)
