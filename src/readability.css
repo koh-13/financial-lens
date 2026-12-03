@@ -7,3 +7,5 @@
 @media(min-width:1151px) and (max-height:1100px){.content{padding-top:22px}.chart{height:175px}.chart-card{padding-top:17px;padding-bottom:15px}.kpi{padding-top:14px;padding-bottom:12px}.kpi-grid{margin-top:14px}.chart-grid,.statement-card{margin-top:18px}.company-meta{margin-top:10px}.tabline{margin-top:14px}.sample-notice{margin:10px 0}th,td{padding-top:12px;padding-bottom:12px}}
 @media(max-width:1150px){.kpi-grid{gap:12px}.spark{display:none}.chart-legend{gap:9px}.statement-heading{gap:10px}.segmented button{font-size:12px}.export{font-size:12px}}
 @media(max-width:900px){.sidebar-bottom>button{font-size:0}.kpi-bottom>.muted{font-size:12px}}
+
+.analysis-actions{display:flex;gap:10px;flex-wrap:wrap}
